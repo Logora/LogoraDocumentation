@@ -54,6 +54,10 @@ Chaque décision envoyée avec la clé est attribuée au compte technique dans
 l'historique de modération de l'espace. Ce compte apparaît dans **Équipe**, où
 l'administrateur de l'espace peut le retirer à tout moment.
 
+Si la clé donne accès à plusieurs espaces, ajoutez à chaque requête l'en-tête
+`current-application` avec le nom de l'espace visé, communiqué par Logora. Sans
+cet en-tête, l'API utilise le premier espace du compte.
+
 ### 2. Récupérer les contenus en attente
 
 ```bash

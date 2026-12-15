@@ -40,6 +40,14 @@ Go to `Administration > Configuration > Advertising`, check **Allow ads** and fi
 
 The `path` and `id` fields are specific to each placement. The `targeting key` and `targeting value` fields can be identical across placements.
 
+### Lazy loading
+
+By default, Logora ad units are loaded as soon as the page opens. Lazy loading can be enabled on request from Logora support (`ads.lazyLoad` in the space configuration). Each Logora ad unit is then defined and requested only once, when it approaches the visible area of the screen.
+
+This mechanism only applies to Logora ad units: it changes neither the global Google Ad Manager settings nor your ad server's placements. The `origine=logora` targeting is preserved. When `ads.refresh` is enabled, the refresh after a viewable impression starts only after the ad unit is first displayed.
+
+Lazy loading is disabled by default to preserve immediate impressions.
+
 ### Without Google Ad Manager
 
 If you use another ad provider, you can target the existing Logora ad containers.

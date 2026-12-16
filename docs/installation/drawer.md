@@ -23,6 +23,20 @@ Insérez le script qui gère l'intégration en tiroir dans vos pages, dans la ba
   </html>
 ```
   
+#### Enregistrement automatique de l'article
+
+Lorsque le tiroir s'ouvre sur la page de commentaires d'un article (par exemple `/commentaires/:articleUid`, ou le chemin défini dans la configuration des routes), Logora enregistre automatiquement l'article s'il n'existe pas encore, avec les métadonnées de la page (balises meta, données structurées ou `logora_config.source`), avant d'afficher les commentaires. Vous n'avez pas besoin d'enregistrer l'article vous-même avant d'ouvrir le tiroir.
+
+Les règles d'enregistrement restent les mêmes que pour les autres modules :
+
+- la date de publication (`published_date`) est obligatoire ;
+- l'article doit avoir moins de 18 mois, ou respecter la date d'expiration `pageExpirationDate` si elle est configurée ;
+- l'URL de la page (`source_url`) doit appartenir à un domaine autorisé.
+
+L'enregistrement n'a lieu que lorsque le tiroir s'ouvre sur les commentaires d'un article : aucune requête n'est faite pour les autres pages (débat, consultation, profil…). Si l'enregistrement échoue ou si l'article ne remplit pas ces conditions, le tiroir affiche quand même les commentaires si l'article est déjà enregistré. Plusieurs scripts Logora présents sur la même page ne déclenchent qu'un seul enregistrement par article.
+
+Un appel préalable d'enregistrement côté client reste possible, mais n'est plus nécessaire. Si vous le retirez, assurez-vous que vos pages exposent leur date de publication (balises meta, données structurées ou `logora_config.source`).
+
 #### Utilisation avancée (optionnel)
 
 Deux événements sont disponibles pour gérer le tiroir :

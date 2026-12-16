@@ -53,6 +53,8 @@ It must include the following case-sensitive attributes:
 
 In *Configuration > Modules*, the "Reserve comments to subscribers" option restricts participation in comments (commenting, replying, voting) to users whose token contains `"subscriber": true`. Other logged-in users can read, share and report; when they click a participation action, they see a "Subscribe to comment" window whose title, text, button label and link can be configured in the same place. Visitors who are not logged in see the usual login window. Debates and consultations are not affected. The restriction is enforced by the API, not only in the interface.
 
+If post-login onboarding is enabled (`auth.showOnboarding`), a logged-in non-subscriber does not see the onboarding window (name, avatar, terms of use) on a subscribers-only comments page, since they cannot participate there. It is shown as soon as they reach a module open to everyone (debate, consultation) or become a subscriber. Subscribers see it as usual. Pre-login onboarding (`auth.showOnboardingBeforeLogin`) is not covered yet.
+
 Field names can be customized in the administration area if you have a different format.
 
 You can now create the token in either JWS (by default) or JWE format. If you're not sure which solution to choose, choose the signed version, which is the most widely used and easiest to set up.

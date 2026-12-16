@@ -54,6 +54,8 @@ Il doit inclure les attributs suivants, sensibles à la casse :
 
 Dans *Configuration > Modules*, l'option « Réserver les commentaires aux abonnés » limite la participation aux commentaires (commenter, répondre, voter) aux utilisateurs dont le jeton contient `"subscriber": true`. Les autres utilisateurs connectés peuvent lire, partager et signaler ; au clic sur une action de participation, ils voient une fenêtre « Abonnez-vous pour commenter » dont le titre, le texte, le libellé du bouton et le lien sont configurables au même endroit. Les visiteurs non connectés voient la fenêtre de connexion habituelle. Les débats et consultations ne sont pas concernés. La restriction est appliquée par l'API, pas seulement dans l'interface.
 
+Si l'onboarding après connexion est activé (`auth.showOnboarding`), un utilisateur connecté non abonné ne voit pas la fenêtre d'onboarding (nom, avatar, CGU) sur une page de commentaires réservés aux abonnés, puisqu'il ne peut pas y participer. Elle lui est proposée dès qu'il arrive sur un module ouvert à tous (débat, consultation) ou qu'il devient abonné. Les abonnés la voient comme d'habitude. L'onboarding avant connexion (`auth.showOnboardingBeforeLogin`) n'est pas encore concerné.
+
 Le nom des champs est personnalisable sur l'espace d'administration si vous avez un format différent.
 
 Vous pouvez maintenant créer le jeton, soit en format JWS, ou soit sous format JWE. Si vous n'êtes pas sûr de quelle solution choisir, choisissez la version signée qui est la plus utilisée et la plus simple à mettre en place.

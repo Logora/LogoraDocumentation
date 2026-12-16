@@ -40,6 +40,14 @@ Rendez-vous dans `Administration > Configuration > Publicité`, cochez **Autoris
 
 Les champs `path` et `id` sont propres à chaque emplacement. Les champs `targeting key` et `targeting value` peuvent être identiques.
 
+### Chargement différé
+
+Par défaut, les encarts publicitaires Logora sont chargés dès l'ouverture de la page. Le chargement différé peut être activé sur demande auprès du support Logora (`ads.lazyLoad` dans la configuration de l'espace). Chaque encart Logora n'est alors défini et demandé qu'une seule fois, lorsqu'il approche de la zone visible de l'écran.
+
+Ce mécanisme reste propre aux encarts Logora : il ne modifie ni les réglages globaux de Google Ad Manager ni les emplacements de votre régie. Le ciblage `origine=logora` est conservé. Si `ads.refresh` est activé, le rafraîchissement après impression viewable ne démarre qu'après le premier affichage de l'encart.
+
+Le chargement différé est désactivé par défaut afin de préserver les impressions immédiates.
+
 ### Sans Google Ad Manager
 
 Si vous utilisez une autre régie, vous pouvez cibler les conteneurs publicitaires Logora existants.

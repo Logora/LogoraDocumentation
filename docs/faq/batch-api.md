@@ -101,7 +101,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 Les horodatages sans décalage horaire sont lus en UTC. Une date au format `AAAA-MM-JJ` en `to_date` inclut toute la journée. Une borne invalide renvoie une erreur `400`. La route `GET /sources` demande un jeton OAuth avec le scope `public`.
 
-Chaque article renvoyé par `GET /sources`, avec ou sans `most_active`, expose aussi `rejected_comments_count` : le nombre total de commentaires rejetés depuis la création de l'article, commentaires supprimés compris. Cette valeur couvre toute la durée de vie de la source et ne dépend pas de `from_date` ni de `to_date` ; elle est stockée sur la source et évite d'agréger tout l'historique via `/stats/messages?filter=group_id&group_type=Source&status=rejected`.
+Chaque article renvoyé par `GET /sources`, avec ou sans `most_active`, expose aussi `rejected_comments_count` : le nombre total de commentaires rejetés depuis la création de l'article, réponses comprises, selon la même définition que `/stats/messages?filter=group_id&group_type=Source&status=rejected` : un commentaire supprimé n'est plus compté. Cette valeur couvre toute la durée de vie de la source et ne dépend pas de `from_date` ni de `to_date` ; elle est stockée sur la source et évite d'agréger tout l'historique à chaque appel.
 
 ---
 

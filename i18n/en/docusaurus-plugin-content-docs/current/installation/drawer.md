@@ -24,6 +24,20 @@ Insert the script that manages the drawer integration in the page, in the head t
 ```
 
 
+#### Automatic article registration
+
+When the drawer opens on an article's comments page (for example `/commentaires/:articleUid`, or the path configured in your route settings), Logora automatically registers the article if it does not exist yet, using the page metadata (meta tags, structured data or `logora_config.source`), before displaying the comments. You do not need to register the article yourself before opening the drawer.
+
+The registration rules remain the same as for the other modules:
+
+- the publication date (`published_date`) is required;
+- the article must be less than 18 months old, or comply with the `pageExpirationDate` expiry date if one is configured;
+- the page URL (`source_url`) must belong to an authorised domain.
+
+Registration only happens when the drawer opens on an article's comments: no request is made for other pages (debate, consultation, profile, etc.). If registration fails or the article does not meet these conditions, the drawer still displays the comments if the article is already registered. Multiple Logora scripts on the same page only trigger one registration per article.
+
+A prior client-side registration call can still be kept, but is no longer necessary. If you remove it, make sure your pages expose their publication date (meta tags, structured data or `logora_config.source`).
+
 #### Advanced usage (optional)
 
 Two events are available to control the drawer :
